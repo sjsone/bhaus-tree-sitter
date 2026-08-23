@@ -1,0 +1,150 @@
+==================
+All simple types
+==================
+
+STRUCT Values:
+    PUBLIC a: Character
+    PUBLIC b: Char
+    PUBLIC c: String
+    PUBLIC d: Integer
+    PUBLIC e: Int
+    PUBLIC f: Float
+    PUBLIC g: Boolean
+    PUBLIC h: Bool
+    PUBLIC i: UnsignedInteger
+    PUBLIC j: UInt
+    PUBLIC k: UnsignedFloat
+    PUBLIC l: UFloat
+    PUBLIC m: Unknown
+
+---
+
+(source_file
+  (struct_declaration
+    (contextual_name
+      (identifier))
+    (struct_member
+      (visibility)
+      (identifier)
+      (type
+        (simple_type)))
+    (struct_member
+      (visibility)
+      (identifier)
+      (type
+        (simple_type)))
+    (struct_member
+      (visibility)
+      (identifier)
+      (type
+        (simple_type)))
+    (struct_member
+      (visibility)
+      (identifier)
+      (type
+        (simple_type)))
+    (struct_member
+      (visibility)
+      (identifier)
+      (type
+        (simple_type)))
+    (struct_member
+      (visibility)
+      (identifier)
+      (type
+        (simple_type)))
+    (struct_member
+      (visibility)
+      (identifier)
+      (type
+        (simple_type)))
+    (struct_member
+      (visibility)
+      (identifier)
+      (type
+        (simple_type)))
+    (struct_member
+      (visibility)
+      (identifier)
+      (type
+        (simple_type)))
+    (struct_member
+      (visibility)
+      (identifier)
+      (type
+        (simple_type)))
+    (struct_member
+      (visibility)
+      (identifier)
+      (type
+        (simple_type)))
+    (struct_member
+      (visibility)
+      (identifier)
+      (type
+        (simple_type)))
+    (struct_member
+      (visibility)
+      (identifier)
+      (type
+        (simple_type)))))
+
+==================
+Bits<N> as a bare property type
+==================
+
+STRUCT Flags:
+    PUBLIC value: Bits<8>
+
+---
+
+(source_file
+  (struct_declaration
+    (contextual_name
+      (identifier))
+    (struct_member
+      (visibility)
+      (identifier)
+      (type
+        (bits_type
+          (bit_width))))))
+
+==================
+Bits<N> nested in Array, union and optional
+==================
+
+STRUCT Flags:
+    PUBLIC mask: Array[Bits<16>]
+    PUBLIC tag: Bits<8>|String
+    PUBLIC opt: ?Bits<8>
+
+---
+
+(source_file
+  (struct_declaration
+    (contextual_name
+      (identifier))
+    (struct_member
+      (visibility)
+      (identifier)
+      (type
+        (array_type
+          (type
+            (bits_type
+              (bit_width))))))
+    (struct_member
+      (visibility)
+      (identifier)
+      (type
+        (union_type
+          (bits_type
+            (bit_width))
+          (simple_type))))
+    (struct_member
+      (visibility)
+      (identifier)
+      (type
+        (optional_type
+          (type
+            (bits_type
+              (bit_width))))))))

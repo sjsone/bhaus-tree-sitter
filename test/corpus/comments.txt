@@ -1,0 +1,123 @@
+==================
+Top-level comments
+==================
+
+VERSION 0.1
+# a standalone comment
+EXTERN foo # trailing after a statement
+
+---
+
+(source_file
+  (version_declaration
+    (version))
+  (comment)
+  (extern
+    (contextual_name
+      (identifier)))
+  (comment))
+
+==================
+Comments inside a struct body
+==================
+
+STRUCT User:
+    # leading member comment
+    PUBLIC id: Integer # trailing member comment
+
+---
+
+(source_file
+  (struct_declaration
+    (contextual_name
+      (identifier))
+    (comment)
+    (struct_member
+      (visibility)
+      (identifier)
+      (type
+        (simple_type))))
+  (comment))
+
+==================
+Comments inside class and protocol bodies
+==================
+
+PROTOCOL Repo:
+    # protocol note
+    PUBLIC findById(Integer): ?User
+CLASS SqlRepo IMPLEMENTS Repo:
+    # class note
+    PUBLIC save(User): Boolean
+
+---
+
+(source_file
+  (protocol_declaration
+    (contextual_name
+      (identifier))
+    (comment)
+    (protocol_member
+      (visibility)
+      (identifier)
+      (parameter
+        (type
+          (simple_type)))
+      (type
+        (optional_type
+          (type
+            (contextual_name
+              (identifier)))))))
+  (class_declaration
+    (contextual_name
+      (identifier))
+    (implements_list
+      (contextual_name
+        (identifier)))
+    (comment)
+    (class_member
+      (visibility)
+      (identifier)
+      (parameter
+        (type
+          (contextual_name
+            (identifier))))
+      (type
+        (simple_type)))))
+
+==================
+Comments nested in C4 blocks
+==================
+
+SYSTEM S:
+    # system-level comment
+    CONTAINER C:
+        # container-level comment
+        COMPONENT Cmp:
+            # component-level comment
+
+---
+
+(source_file
+  (system_declaration
+    (identifier)
+    (comment)
+    (container_declaration
+      (identifier)
+      (comment)
+      (component_declaration
+        (identifier))))
+  (comment))
+
+==================
+Empty and markdown comments
+==================
+
+#
+# ## Heading with **bold** and `code`
+
+---
+
+(source_file
+  (comment)
+  (comment))

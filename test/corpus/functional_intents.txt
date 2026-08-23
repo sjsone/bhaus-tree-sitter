@@ -1,0 +1,113 @@
+==================
+Intent on a protocol method with return type
+==================
+
+PROTOCOL Base/Bla:
+    PUBLIC toLowerCase(String): String
+        > walk over every char in String and swap that for the lowercase
+
+---
+
+(source_file
+  (protocol_declaration
+    (contextual_name
+      (path
+        (identifier)
+        (identifier)))
+    (protocol_member
+      (visibility)
+      (identifier)
+      (parameter
+        (type
+          (simple_type)))
+      (type
+        (simple_type))
+      (functional_intent))))
+
+==================
+Multiple intents on a method without return type
+==================
+
+CLASS Svc:
+    PUBLIC run()
+        > load the config
+        > start the workers
+        > block until done
+
+---
+
+(source_file
+  (class_declaration
+    (contextual_name
+      (identifier))
+    (class_member
+      (visibility)
+      (identifier)
+      (functional_intent)
+      (functional_intent)
+      (functional_intent))))
+
+==================
+Intent on a top-level function
+==================
+
+FUNCTION calculateTotal(Array[Integer]): Integer
+    > sum every element of the array
+
+---
+
+(source_file
+  (function_declaration
+    (contextual_name
+      (identifier))
+    (parameter
+      (type
+        (array_type
+          (type
+            (simple_type)))))
+    (type
+      (simple_type))
+    (functional_intent)))
+
+==================
+Intents do not swallow the following member
+==================
+
+STRUCT S:
+    PUBLIC a()
+        > do a
+    PUBLIC b: Integer
+
+---
+
+(source_file
+  (struct_declaration
+    (contextual_name
+      (identifier))
+    (struct_member
+      (visibility)
+      (identifier)
+      (functional_intent))
+    (struct_member
+      (visibility)
+      (identifier)
+      (type
+        (simple_type)))))
+
+==================
+Connection arrows are not intents
+==================
+
+CONNECTION MailSystem.MTA -> MailSystem.MDA
+
+---
+
+(source_file
+  (connection_declaration
+    (c4_path
+      (identifier)
+      (identifier))
+    (connection_arrow)
+    (c4_path
+      (identifier)
+      (identifier))))

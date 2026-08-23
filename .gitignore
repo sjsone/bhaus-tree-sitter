@@ -1,0 +1,7 @@
+node_modules/
+
+# Misc
+.docs
+.DS_Store
+CLAUDE.md
+*.wasm
