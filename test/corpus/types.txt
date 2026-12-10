@@ -4,17 +4,17 @@ All simple types
 
 STRUCT Values:
     PUBLIC a: Character
-    PUBLIC b: Char
+    PUBLIC b: Character
     PUBLIC c: String
     PUBLIC d: Integer
-    PUBLIC e: Int
+    PUBLIC e: Integer
     PUBLIC f: Float
     PUBLIC g: Boolean
-    PUBLIC h: Bool
+    PUBLIC h: Boolean
     PUBLIC i: UnsignedInteger
-    PUBLIC j: UInt
+    PUBLIC j: UnsignedInteger
     PUBLIC k: UnsignedFloat
-    PUBLIC l: UFloat
+    PUBLIC l: UnsignedFloat
     PUBLIC m: Unknown
 
 ---
@@ -148,3 +148,18 @@ STRUCT Flags:
           (type
             (bits_type
               (bit_width))))))))
+
+==================
+Iterable of arrays
+==================
+
+FUNCTION consume(values: Iterable[Array[String]])
+
+---
+
+(source_file
+  (function_declaration
+    (contextual_name (identifier))
+    (parameter
+        (identifier)
+        (type (iterable_type (type (array_type (type (simple_type)))))))))

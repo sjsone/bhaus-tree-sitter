@@ -397,17 +397,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "FUNCTION"
-            },
-            {
-              "type": "STRING",
-              "value": "FUNC"
-            }
-          ]
+          "type": "STRING",
+          "value": "FUNCTION"
         },
         {
           "type": "SYMBOL",
@@ -947,6 +938,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "iterable_type"
+        },
+        {
+          "type": "SYMBOL",
           "name": "bits_type"
         },
         {
@@ -979,6 +974,10 @@
             },
             {
               "type": "SYMBOL",
+              "name": "iterable_type"
+            },
+            {
+              "type": "SYMBOL",
               "name": "bits_type"
             },
             {
@@ -1001,6 +1000,10 @@
             {
               "type": "SYMBOL",
               "name": "array_type"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "iterable_type"
             },
             {
               "type": "SYMBOL",
@@ -1036,19 +1039,11 @@
         },
         {
           "type": "STRING",
-          "value": "Char"
-        },
-        {
-          "type": "STRING",
           "value": "String"
         },
         {
           "type": "STRING",
           "value": "Integer"
-        },
-        {
-          "type": "STRING",
-          "value": "Int"
         },
         {
           "type": "STRING",
@@ -1060,23 +1055,11 @@
         },
         {
           "type": "STRING",
-          "value": "Bool"
-        },
-        {
-          "type": "STRING",
           "value": "UnsignedInteger"
         },
         {
           "type": "STRING",
-          "value": "UInt"
-        },
-        {
-          "type": "STRING",
           "value": "UnsignedFloat"
-        },
-        {
-          "type": "STRING",
-          "value": "UFloat"
         },
         {
           "type": "STRING",
@@ -1090,6 +1073,27 @@
         {
           "type": "STRING",
           "value": "Array"
+        },
+        {
+          "type": "STRING",
+          "value": "["
+        },
+        {
+          "type": "SYMBOL",
+          "name": "type"
+        },
+        {
+          "type": "STRING",
+          "value": "]"
+        }
+      ]
+    },
+    "iterable_type": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "Iterable"
         },
         {
           "type": "STRING",
@@ -1197,5 +1201,6 @@
   "precedences": [],
   "externals": [],
   "inline": [],
-  "supertypes": []
+  "supertypes": [],
+  "reserved": {}
 }

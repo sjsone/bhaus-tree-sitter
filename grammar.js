@@ -144,7 +144,7 @@ module.exports = grammar({
     // Spec: §5.1 Function Declarations.
     function_declaration: ($) =>
       seq(
-        choice("FUNCTION", "FUNC"),
+        "FUNCTION",
         $.contextual_name,
         "(",
         optional($._parameter_list),
@@ -256,6 +256,7 @@ module.exports = grammar({
       choice(
         $.simple_type,
         $.array_type,
+        $.iterable_type,
         $.bits_type,
         $.union_type,
         $.optional_type,
@@ -266,9 +267,9 @@ module.exports = grammar({
     // with |. ... An operand MUST NOT be an optional type or a nested union."
     union_type: ($) =>
       seq(
-        choice($.simple_type, $.array_type, $.bits_type, $.contextual_name),
+        choice($.simple_type, $.array_type, $.iterable_type, $.bits_type, $.contextual_name),
         "|",
-        choice($.simple_type, $.array_type, $.bits_type, $.contextual_name),
+        choice($.simple_type, $.array_type, $.iterable_type, $.bits_type, $.contextual_name),
       ),
 
     // Spec: §4.3 Optional (Nullable) Types.
@@ -278,22 +279,19 @@ module.exports = grammar({
     simple_type: ($) =>
       choice(
         "Character",
-        "Char",
         "String",
         "Integer",
-        "Int",
         "Float",
         "Boolean",
-        "Bool",
         "UnsignedInteger",
-        "UInt",
         "UnsignedFloat",
-        "UFloat",
         "Unknown",
       ),
 
     // Spec: §4.4 Array Types.
     array_type: ($) => seq("Array", "[", $.type, "]"),
+
+    iterable_type: ($) => seq("Iterable", "[", $.type, "]"),
 
     // Bits<N>: a fixed-width sequence of bits, e.g. Bits<8>. N is a bare
     // integer literal (bit_width), not a nested $.type — unlike Array[Type],
