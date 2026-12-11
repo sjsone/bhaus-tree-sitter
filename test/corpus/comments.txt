@@ -2,7 +2,7 @@
 Top-level comments
 ==================
 
-VERSION 0.1
+VERSION 0.4
 # a standalone comment
 EXTERN foo # trailing after a statement
 

@@ -1,0 +1,17 @@
+==================
+Named enum cases
+==================
+
+VERSION 0.4
+ENUM Domain/Status:
+    CASE pending
+    CASE complete
+
+---
+
+(source_file
+  (version_declaration (version))
+  (enum_declaration
+    (contextual_name (path (identifier) (identifier)))
+    (enum_case (identifier))
+    (enum_case (identifier))))

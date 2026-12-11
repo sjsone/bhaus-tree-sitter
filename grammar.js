@@ -37,7 +37,12 @@ module.exports = grammar({
         $.protocol_declaration,
         $.struct_declaration,
         $.class_declaration,
+        $.enum_declaration,
       ),
+
+    enum_declaration: ($) => seq("ENUM", $.contextual_name, ":", repeat1($.enum_case)),
+
+    enum_case: ($) => seq("CASE", $.identifier),
 
     // Spec: §3.2 Include.
     include_declaration: ($) => seq("INCLUDE", $.glob_pattern),
